@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Frontier Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="sidebar">
+        <p class="eyebrow">Quant Portfolio Engine</p>
+        <h1>Portfolio Frontier Lab</h1>
+        <p class="desc">Generate Monte Carlo portfolios, visualize the efficient frontier, and identify max-Sharpe allocations.</p>
+
+        <div class="card">
+          <h2>Simulation Settings</h2>
+          <label>Assets
+            <input id="assetCount" type="range" min="4" max="10" step="1" value="6" />
+            <span id="assetCountValue">6</span>
+          </label>
+          <label>Portfolios
+            <input id="portfolioCount" type="range" min="400" max="5000" step="100" value="2200" />
+            <span id="portfolioCountValue">2200</span>
+          </label>
+          <label>Risk-Free Rate
+            <input id="rfRate" type="range" min="0" max="0.08" step="0.005" value="0.02" />
+            <span id="rfRateValue">0.020</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Actions</h2>
+          <button id="simulateBtn">Run Simulation</button>
+        </div>
+
+        <div class="card metrics">
+          <h2>Optimal Portfolio</h2>
+          <p>Expected Return: <strong id="returnText">0%</strong></p>
+          <p>Volatility: <strong id="volText">0%</strong></p>
+          <p>Sharpe Ratio: <strong id="sharpeText">0</strong></p>
+          <p>Top Allocation: <strong id="topAlloc">N/A</strong></p>
+        </div>
+      </section>
+
+      <section class="chart-side">
+        <article class="card chart">
+          <h2>Efficient Frontier (Monte Carlo)</h2>
+          <canvas id="frontier" width="980" height="560"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
